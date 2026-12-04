@@ -7,11 +7,12 @@ import ApiExplorer from "./ApiExplorer";
 import Console from "./Console";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import TasksAudit from "./TasksAudit";
 import type { AgentCard as AgentCardData, Exchange, Session } from "./types";
 
 const workspacePages = ["Agent Card", "Task Console", "Tasks & Audit"];
-const knowledgePages = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const knowledgePages = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 // Pages that need no API key. The Agent Card is public by design.
 const openPages = ["Agent Card", "About this Project", "Tools & Frameworks", "Term Glossary", "API Explorer", "Check My Understanding"];
 const pageIcons: Record<string, typeof Info> = {
@@ -114,6 +115,7 @@ export default function App() {
           page={page} module={module} source={source}
           setModule={(name) => { setModule(name); void loadSource(apiKey, name); }} />}
         {page === "API Explorer" && <ApiExplorer />}
+        {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
       </main>
     </div>
