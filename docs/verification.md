@@ -1,5 +1,33 @@
 # Verification
 
+## Current fixture container release (2026-12-06)
+
+[Source-matched report](../../../quality/ci-checks/p23-browser-release/results.json):
+**171 backend / 32 frontend / 1 browser test passed, zero skipped**.
+Compose configuration, runtime/test image builds, readiness, OpenAPI/Swagger,
+browser scenarios and cleanup passed. Nine fresh README-linked screenshots
+are persisted in `docs/screenshots/`.
+
+The test image uses the project-relative layout and includes `deploy/init.sql`,
+so the existing canonical/deployment schema equality test actually runs.
+The runtime/test images build from the project root through a restrictive
+Docker ignore file. The initial missing-schema attempt and logs are retained.
+The browser covers the public Agent Card, task completion, input-required
+follow-up, cancellation, audit/source/API views, quiz grading and mobile overflow.
+
+Repeat from this project:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p23 --browser
+```
+
+This is an isolated working-tree fixture run, not hosted Actions, clean-checkout
+reproduction, external A2A interoperability, live Azure or independent acceptance.
+Existing databases were untouched; successful and failed temporary stacks and
+volumes were removed.
+
+## Historical native verification
+
 Status legend: **Verified** = run in this project's environment. **Not verified** = not run, with the reason.
 
 ## Run in this environment (2026-12-03)

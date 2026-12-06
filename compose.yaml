@@ -15,7 +15,9 @@ services:
       retries: 20
     restart: unless-stopped
   api:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
       DATABASE_URL: postgresql+asyncpg://p23:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/p23
       AUTH_KEYS: '{"${P23_OPERATOR_KEY:?Set P23_OPERATOR_KEY in .env}":{"tenant_id":"learning-lab","caller_id":"local-engineer","role":"operator"},"${P23_READER_KEY:?Set P23_READER_KEY in .env}":{"tenant_id":"learning-lab","caller_id":"local-reader","role":"reader"}}'
@@ -60,7 +62,8 @@ services:
     profiles: [test]
   tests:
     build:
-      context: ./backend
+      context: .
+      dockerfile: backend/Dockerfile
       target: test
     profiles: [test]
     environment:

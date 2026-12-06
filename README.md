@@ -12,7 +12,8 @@ open http://127.0.0.1:5223               # console; the Agent Card is public
 ```
 Endpoints: console `127.0.0.1:5223`, API and Swagger `127.0.0.1:8223/docs`, Agent Card `127.0.0.1:8223/.well-known/agent.json`, Jaeger `127.0.0.1:16723`.
 
-> **Status:** Docker Compose was **not run** in the environment that produced this project, because the Docker engine did not respond. The compose file is written to the same pattern as the sibling projects. Treat the compose path as unverified until you run it. The native path below was run and passed.
+> The original build ran natively while Docker was unavailable. Current fixture Compose/browser
+> evidence is recorded in [verification](docs/verification.md).
 
 ## Screenshots
 | | |
@@ -87,7 +88,7 @@ Note: the workspace path contains a colon, which breaks some Vitest jsdom suites
 - **Vitest jsdom errors in a folder with a colon in its path:** run Vitest from a copy under a path without a colon.
 
 ## Known limitations and deferred controls
-- Docker Compose not executed in this project (engine unresponsive). See status above.
+- The original native build did not run Compose; current fixture container evidence is recorded separately.
 - Live Azure OpenAI not verified. The default model is a deterministic fixture.
 - Single process per instance: in-flight tasks live in process memory. A durable queue and multi-worker coordination are deferred.
 - No streaming (`message/stream`) and no push notifications.
@@ -103,12 +104,12 @@ The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull request
 pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
 and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
 and Swagger through the UI proxy.
-Browser scenarios are not part of this project's baseline CI gate.
+This project also runs Playwright scenarios; install frontend dependencies and Chromium before running locally.
 
 Run the same checks from this project directory:
 
 ```bash
-python3 .github/scripts/compose_ci.py --project-id p23
+python3 .github/scripts/compose_ci.py --project-id p23 --browser
 ```
 
 CI generates temporary credentials from `.env.example`; it does not read or
